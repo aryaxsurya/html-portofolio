@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arya Surya — Fullstack Engineer</title>
+  <meta name="description" content="Arya Surya — Fullstack Engineer berpengalaman di Linux, AWS, Laravel, Node.js, WordPress. Portofolio profesional." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- AOS (Animate on Scroll) CDN -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1100px;
+      --gap:22px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071029 0%, #071229 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:36px 20px;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(10,13,20,0.6), rgba(10,13,20,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 20px;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4f46e5);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:white;
+      box-shadow: 0 6px 18px rgba(124,58,237,0.12);
+    }
+    nav ul{
+      display:flex;
+      gap:18px;
+      list-style:none;
+      margin:0;padding:0;
+    }
+    nav a{
+      color:var(--muted); text-decoration:none; font-weight:600; font-size:0.95rem;
+    }
+    nav a:hover{ color: white; }
+
+    .menu-toggle{ display:none; background:none; border:0; color:var(--muted); font-size:22px; }
+    @media (max-width:880px){
+      nav ul{ display:none; position:absolute; right:20px; top:64px; background:var(--card); padding:12px; border-radius:12px; flex-direction:column; min-width:160px; box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+      .menu-toggle{ display:block; }
+      .nav{ padding:12px 16px;}
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:36px;
+      align-items:center;
+      padding:72px 0;
+    }
+    .hero-left h1{ font-size: clamp(28px, 5vw, 48px); margin:0 0 12px 0; line-height:1.02;}
+    .hero-left p{ color:var(--muted); margin:0 0 22px 0; max-width:70ch;}
+    .cta-row{ display:flex; gap:12px; margin-top:18px; }
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#4f46e5); color:white; padding:11px 16px; border-radius:12px; text-decoration:none; font-weight:700;
+      box-shadow: 0 8px 24px rgba(79,70,229,0.12);
+    }
+    .ghost{ border:1px solid rgba(255,255,255,0.06); padding:10px 14px; border-radius:12px; color:var(--muted); background:transparent; text-decoration:none; }
+
+    .hero-right{
+      display:flex; align-items:center; justify-content:center;
+    }
+    .card{
+      width:100%;
+      max-width:360px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:22px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+      text-align:center;
+    }
+    .avatar{
+      width:140px;height:140px;border-radius:18px;margin:0 auto 12px;background:linear-gradient(135deg,#1f2937,#111827);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:28px;
+    }
+    .meta{ color:var(--muted); font-size:0.95rem; margin-bottom:8px; }
+
+    section{ padding:44px 0; border-top:1px solid rgba(255,255,255,0.02); }
+    .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap:var(--gap); align-items:start; }
+    .skills{ display:flex; gap:10px; flex-wrap:wrap; }
+    .skill{ background:var(--glass); padding:10px 12px; border-radius:10px; color:var(--muted); font-weight:600; font-size:0.9rem; }
+
+    .projects{ display:grid; grid-template-columns: repeat(3,1fr); gap:18px; }
+    .project{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.02); }
+    .project h4{ margin:0 0 8px 0; }
+    .project p{ margin:0; color:var(--muted); font-size:0.95rem; }
+
+    @media (max-width:1100px){
+      .hero{ grid-template-columns:1fr; text-align:center;}
+      .hero-right{ order:-1; margin-bottom:18px;}
+      .grid-2{ grid-template-columns: 1fr; }
+      .projects{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width:640px){
+      .projects{ grid-template-columns: 1fr; }
+      .card{ padding:16px; }
+    }
+
+    footer{ padding:28px 0; color:var(--muted); text-align:center; font-size:0.95rem; border-top: 1px solid rgba(255,255,255,0.02); }
+    .small{ font-size:0.9rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">AS</div>
+        <div>
+          <div style="font-weight:700">Arya Surya</div>
+          <div style="font-size:0.85rem;color:var(--muted)">Fullstack Engineer</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" aria-label="toggle menu" onclick="toggleMenu()">☰</button>
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="hero">
+      <div class="hero-left">
+        <h1 data-aos="fade-up">Halo — Saya Arya Surya</h1>
+        <p data-aos="fade-up" data-aos-delay="80">
+          Infrastructure Engineer berpengalaman 13+ tahun di perusahaan Jepang (Fujitsu, MUFG Bank) di Jepang yang fokus pada pengembangan dan pengelolaan server Linux, AWS cloud, monitoring, automasi, dan deployment sistem web. Saya selalu berkomitmen memberikan hasil kerja yang rapi, terdokumentasi, dan mudah dipahami oleh klien.
+        </p>
+        <div class="cta-row" data-aos="fade-up" data-aos-delay="160">
+          <a class="btn" href="#contact">Hubungi Saya</a>
+          <a class="ghost" href="#works">Lihat Portofolio</a>
+        </div>
+      </div>
+
+      <div class="hero-right" data-aos="fade-left">
+        <div class="card" role="region" aria-label="profile card">
+          <div class="avatar" aria-hidden="true">AS</div>
+          <div style="font-weight:700;font-size:1.05rem">Arya Surya</div>
+          <div class="meta">Linux • AWS • Node.js • Laravel • WordPress</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+            <a class="ghost" href="#" aria-label="send email">Email</a>
+            <a class="ghost" href="#" aria-label="linkedin">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="grid-2 wrap">
+        <div data-aos="fade-right">
+          <h3>Tentang Saya</h3>
+          <p class="small">
+            Infrastructure Engineer berpengalaman 13+ tahun yang fokus pada Linux, AWS, monitoring, automasi, dan deployment sistem web. Saya selalu memberikan hasil kerja rapi, terdokumentasi, dan mudah dipahami oleh klien.
+          </p>
+        </div>
+        <div data-aos="fade-left">
+          <h4>Keahlian</h4>
+          <div class="skills" aria-hidden="true">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">Node.js</div>
+            <div class="skill">Laravel</div>
+            <div class="skill">WordPress</div>
+            <div class="skill">Linux</div>
+            <div class="skill">Bash</div>
+            <div class="skill">Ansible</div>
+            <div class="skill">YAML</div>
+            <div class="skill">AWS</div>
+            <div class="skill">Oracle</div>
+            <div class="skill">MySQL</div>
+            <div class="skill">LAMP</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="works">
+      <div class="wrap">
+        <h3 data-aos="fade-up">Proyek Terpilih</h3>
+        <div class="projects" style="margin-top:18px;">
+          <div class="project" data-aos="fade-up" data-aos-delay="40">
+            <h4>Japan Post / Fujitsu</h4>
+            <p>Infrastructure Operation Engineer (Dec 2013 - Mar 2017)</p>
+          </div>
+          <div class="project" data-aos="fade-up" data-aos-delay="80">
+            <h4>Qubitous Co., LTD / Fujitsu</h4>
+            <p>Infrastructure Maintainer (Apr 2017 - Nov 2018)</p>
+          </div>
+          <div class="project" data-aos="fade-up" data-aos-delay="120">
+            <h4>MUFG (UFJ Bank IT Head Office) / Hitachi</h4>
+            <p>Infrastructure Developer (Dec 2018 - Oct 2023)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap" data-aos="fade-up">
+        <h3>Kontak</h3>
+        <p class="small">
+          Tertarik bekerja sama? Kirim email ke <a href="mailto:aryaxsurya@gmail.com" style="color:var(--accent);text-decoration:none">aryaxsurya@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="small">© <span id="year"></span> Arya Surya — Semua hak cipta.</div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration:700, once:true, easing: 'ease-out-cubic' });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function toggleMenu(){
+      const ul = document.getElementById('menu');
+      if(window.getComputedStyle(ul).display === 'none' || ul.style.display === 'none'){
+        ul.style.display = 'flex';
+      } else {
+        ul.style.display = 'none';
+      }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const ul = document.getElementById('menu');
+          if(window.innerWidth < 880) ul.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

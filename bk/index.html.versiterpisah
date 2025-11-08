@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arya Surya — Fullstack Engineer</title>
+  <meta name="description" content="Arya Surya — Fullstack Engineer berpengalaman di Linux, AWS, Laravel, Node.js, WordPress. Portofolio profesional." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- AOS (Animate on Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">AS</div>
+        <div>
+          <div style="font-weight:700">Arya Surya</div>
+          <div style="font-size:0.85rem;color:#9aa4b2">Fullstack Engineer</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="menu-toggle" aria-label="toggle menu" onclick="toggleMenu()">☰</button>
+        <ul id="menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="hero">
+      <div class="hero-left">
+        <h1 data-aos="fade-up">Halo — Saya Arya Surya</h1>
+        <p data-aos="fade-up" data-aos-delay="80">
+          Infrastructure Engineer berpengalaman 13+ tahun di perusahaan Jepang (Fujitsu, MUFG Bank) di Jepang yang fokus pada pengembangan dan pengelolaan server Linux, AWS cloud, monitoring, automasi, dan deployment sistem web. Saya selalu berkomitmen memberikan hasil kerja yang rapi, terdokumentasi, dan mudah dipahami oleh klien.
+        </p>
+        <div class="cta-row" data-aos="fade-up" data-aos-delay="160">
+          <a class="btn" href="#contact">Hubungi Saya</a>
+          <a class="ghost" href="#works">Lihat Portofolio</a>
+        </div>
+      </div>
+
+      <div class="hero-right" data-aos="fade-left">
+        <div class="card" role="region" aria-label="profile card">
+          <div class="avatar" aria-hidden="true">
+            <img src="assets/images/avatar.jpg" alt="Arya Surya" style="width:140px;border-radius:18px;">
+          </div>
+          <div style="font-weight:700;font-size:1.05rem">Arya Surya</div>
+          <div class="meta">Linux • AWS • Node.js • Laravel • WordPress</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+            <a class="ghost" href="mailto:aryaxsurya@gmail.com" aria-label="send email">Email</a>
+            <a class="ghost" href="#" aria-label="linkedin">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="grid-2 wrap">
+        <div data-aos="fade-right">
+          <h3>Tentang Saya</h3>
+          <p class="small">
+            Infrastructure Engineer berpengalaman 13+ tahun yang fokus pada Linux, AWS, monitoring, automasi, dan deployment sistem web. Saya selalu memberikan hasil kerja rapi, terdokumentasi, dan mudah dipahami oleh klien.
+          </p>
+        </div>
+        <div data-aos="fade-left">
+          <h4>Keahlian</h4>
+          <div class="skills" aria-hidden="true">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">Node.js</div>
+            <div class="skill">Laravel</div>
+            <div class="skill">WordPress</div>
+            <div class="skill">Linux</div>
+            <div class="skill">Bash</div>
+            <div class="skill">Ansible</div>
+            <div class="skill">YAML</div>
+            <div class="skill">AWS</div>
+            <div class="skill">Oracle</div>
+            <div class="skill">MySQL</div>
+            <div class="skill">LAMP</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="works">
+      <div class="wrap">
+        <h3 data-aos="fade-up">Proyek Terpilih</h3>
+        <div class="projects" style="margin-top:18px;">
+          <div class="project" data-aos="fade-up" data-aos-delay="40">
+            <h4>Japan Post / Fujitsu</h4>
+            <p>Infrastructure Operation Engineer (Dec 2013 - Mar 2017)</p>
+          </div>
+          <div class="project" data-aos="fade-up" data-aos-delay="80">
+            <h4>Qubitous Co., LTD / Fujitsu</h4>
+            <p>Infrastructure Maintainer (Apr 2017 - Nov 2018)</p>
+          </div>
+          <div class="project" data-aos="fade-up" data-aos-delay="120">
+            <h4>MUFG (UFJ Bank IT Head Office) / Hitachi</h4>
+            <p>Infrastructure Developer (Dec 2018 - Oct 2023)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap" data-aos="fade-up">
+        <h3>Kontak</h3>
+        <p class="small">
+          Tertarik bekerja sama? Kirim email ke <a href="mailto:aryaxsurya@gmail.com" style="color:#7c3aed;text-decoration:none">aryaxsurya@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="small">© <span id="year"></span> Arya Surya — Semua hak cipta.</div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
